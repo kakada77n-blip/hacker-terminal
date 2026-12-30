@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hacker Simulation</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#000;color:#00ff41;
+ font-family:monospace;overflow:hidden;
+}
+header{text-align:center;padding:12px;
+ border-bottom:1px solid #00ff41}
+h2{text-shadow:0 0 12px #00ff41}
+#timer{color:yellow;font-size:20px}
+#screen{
+ height:75vh;overflow:hidden;padding:12px;
+ font-size:14px;line-height:1.8;
+}
+.line{animation:appear .2s}
+.alert{color:red;font-weight:bold}
+button{
+ background:#111;color:#00ff41;
+ border:1px solid #00ff41;padding:12px 25px;
+ border-radius:8px;font-size:17px;
+}
+footer{text-align:center;padding:10px}
+@keyframes appear{
+ from{opacity:0;transform:translateX(-15px)}
+ to{opacity:1;transform:translateX(0)}
+}
+</style>
+</head>
+<body>
+<header>
+<h2>⚡ HACKER TERMINAL ⚡</h2>
+<div id="timer">40 SECONDS</div>
+</header>
+
+<div id="screen"></div>
+
+<footer>
+<button onclick="stopNow()">CLOSE ✖</button>
+</footer>
+
+<script>
+const screen=document.getElementById("screen");
+let seconds=40;
+let running=true;
+
+const messages=[
+"SYSTEM ONLINE...",
+"FACEBOOK ID DETECTED...",
+"⚠ ID & PASSWORD ត្រូវបានលួច!",
+"ACCESS GRANTED...",
+"CONNECTING SERVER...",
+"DATA SCANNING...",
+"SECURITY ALERT!",
+"0101010101010101",
+"SIMULATION RUNNING...",
+"⚠ WARNING!"
+];
+
+function addLine(){
+ if(!running)return;
+ const line=document.createElement("div");
+ line.className="line";
+ const msg=messages[Math.floor(Math.random()*messages.length)];
+ line.textContent="> "+msg;
+ if(msg.includes("លួច")||msg.includes("WARNING"))
+ line.classList.add("alert");
+ screen.appendChild(line);
+ if(screen.children.length>40)
+ screen.removeChild(screen.firstChild);
+}
+
+let typing=setInterval(addLine,150);
+
+let countdown=setInterval(()=>{
+ seconds--;
+ document.getElementById("timer").textContent=
+ seconds+" SECONDS";
+ if(seconds<=0) stopNow();
+},1000);
+
+function stopNow(){
+ running=false;
+ clearInterval(typing);
+ clearInterval(countdown);
+ document.body.innerHTML=`
+ <div style="text-align:center;margin-top:35vh;color:#00ff41">
+ <h1>✓ SIMULATION ENDED</h1>
+ <p>Hacker Animation Finished</p>
+ <button onclick="location.reload()">RESTART</button>
+ </div>`;
+}
+</script>
+</body>
+</html>
